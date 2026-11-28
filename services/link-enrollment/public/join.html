@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a DCT3 Internet Link</title>
+<main>
+  <h1>Join this Internet Link</h1>
+  <p>Your invitation connects an emulator to this operator’s relay.</p>
+  <ol>
+    <li>Build the <a href="https://github.com/djr-747/nokia-dct3-emulator" rel="noreferrer">DCT3 emulator</a> and install your own handset and DSP firmware.</li>
+    <li>From the emulator checkout, run <code>python3 tools/gsm_link.py join</code>.</li>
+    <li>Copy this invitation and paste it into the terminal’s hidden prompt.</li>
+    <li>Launch with <code>python3 tools/gsm_link.py run 3310 gui</code>.</li>
+  </ol>
+  <button id="copy" type="button" disabled>Copy invitation</button>
+  <p id="status" role="status">Open the complete invitation supplied by your operator.</p>
+  <p>No firmware is distributed by this enrollment service. Opening this page does not redeem your invitation. Keep the link private.</p>
+</main>
+<script src="/link/join.js" defer></script>
+</html>
