@@ -11,6 +11,15 @@ It requires no Nokia firmware, DSP image or firmware download service. An
 optional bundled enrollment service provides self-hosted invitations and a
 local admin CLI; see [self-hosted enrollment](ENROLLMENT.md).
 
+## Changelog
+
+### 2026-11-29
+
+- Verified a call between two stock 3310 v5.79 emulator clients with
+  independent A5/1 radio legs, reciprocal speech and normal release.
+- Documented compatibility with clear and A5/1-ciphered emulator radio
+  legs over the existing Link protocol.
+
 ## Build and test
 
 Requires a C11 compiler, Make, Python 3, pkg-config and OpenSSL development
@@ -98,6 +107,12 @@ The emulator's Internet client uses protocol version 1 and ALPN `dct3-link/1`.
 The relay supports that version. Capability negotiation
 determines whether SMS is available; configuring durable SMS storage is required
 for the relay to offer it. Background sleep is not part of this release.
+
+A5/0 and A5/1 are selected in each emulator and run between its handset
+and local BTS. The relay carries encoded speech over the same authenticated
+QUIC/TLS transport in either mode. The emulator can also serve WAP over
+local circuit-switched data on supported handsets. Its WAP gateway runs
+on the emulator's network side, outside Link.
 
 The relay includes a self-hosted invitation and enrollment service. See the
 [enrollment guide](ENROLLMENT.md) for setup and device provisioning.
